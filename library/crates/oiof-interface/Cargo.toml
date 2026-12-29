@@ -1,0 +1,15 @@
+[package]
+name = "oiof-interface"
+description = "The interface types of OIOF: the image of a program, its size, pointer and keyboard, and its sound."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+oiof.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

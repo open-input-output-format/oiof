@@ -1,0 +1,19 @@
+[package]
+name = "oiof-viewing"
+description = "A program that lets itself be seen, heard and used through OIOF, and its viewer."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+oiof.workspace = true
+oiof-interface.workspace = true
+oiof-opcp.workspace = true
+rustix.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

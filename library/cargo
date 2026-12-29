@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs cargo in a container: ./cargo build --release, ./cargo test…
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+image=localhost/oiof-build
+podman image exists "$image" || podman build -t "$image" - <<'IMAGE'
+FROM docker.io/library/rust:1-bookworm
+RUN rustup component add clippy rustfmt
+IMAGE
+mkdir -p "$HOME/.cache/oiof/registry" "$HOME/.cache/oiof/git"
+exec podman run --rm --security-opt label=disable -v "$here":/library -w /library \
+    -v "$HOME/.cache/oiof/registry":/usr/local/cargo/registry -v "$HOME/.cache/oiof/git":/usr/local/cargo/git \
+    "$image" cargo "$@"
